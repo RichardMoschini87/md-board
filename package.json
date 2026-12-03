@@ -1,0 +1,70 @@
+{
+  "name": "md-board",
+  "version": "1.0.0",
+  "description": "Dashboard locale per progetti documentati in markdown (piani, skills, agenti, stati di lavoro)",
+  "main": "main.js",
+  "author": "Richard",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "vendor": "node scripts/copy-vendor.js",
+    "postinstall": "node scripts/copy-vendor.js",
+    "start": "npm run vendor && electron .",
+    "dev": "npm run vendor && electron . --verbose",
+    "fixtures": "node scripts/make-fixtures.js",
+    "test:scan": "node scripts/test-scan.js",
+    "dist:win": "npm run vendor && electron-builder --win --x64 && npm run launchers",
+    "dist:linux": "npm run vendor && electron-builder --linux AppImage --x64",
+    "dist": "npm run dist:win",
+    "smoke": "node scripts/smoke.js",
+    "launchers": "node scripts/copy-launchers.js",
+    "libs:wsl": "bash scripts/setup-wsl-libs.sh",
+    "dist:win-portable": "npm run vendor && electron-builder --win --x64 -c.win.target=portable && npm run launchers",
+    "dist:win-all": "npm run vendor && electron-builder --win --x64 -c.win.target=portable -c.win.target=zip && npm run launchers"
+  },
+  "build": {
+    "appId": "com.mdboard.app",
+    "productName": "MD Board",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**/*",
+      "renderer/**/*",
+      "!renderer/vendor/**/*.map",
+      "package.json"
+    ],
+    "asar": true,
+    "compression": "normal",
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false,
+      "artifactName": "MD-Board-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "MD-Board-${version}-portable.exe"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility",
+      "artifactName": "MD-Board-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "dompurify": "^3.5.1",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "marked": "^18.4.0"
+  }
+}

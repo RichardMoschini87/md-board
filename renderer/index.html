@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: https:; font-src 'self' file:; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>MD Board</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">▤</span>
+          <div class="brand-text">
+            <h1>MD Board</h1>
+            <button id="rootBtn" class="root-label" type="button" title="Cambia cartella">
+              Nessuna cartella selezionata
+            </button>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="status-strip">
+            <span id="scanInfo" class="pill">mai scansionata</span>
+            <span id="watchInfo" class="pill ghost" title="Stato del file watcher">watch —</span>
+            <span id="countdown" class="pill ghost" title="Prossimo auto-refresh">auto —</span>
+          </div>
+
+          <label class="field" title="Intervallo di auto-refresh">
+            <span>Auto</span>
+            <select id="refreshSelect">
+              <option value="30000">30 s</option>
+              <option value="60000">1 min</option>
+              <option value="180000">3 min</option>
+              <option value="300000">5 min</option>
+              <option value="900000">15 min</option>
+              <option value="0">off</option>
+            </select>
+          </label>
+
+          <button id="refreshBtn" class="btn icon" type="button" title="Ricarica ora (Ctrl+R)">⟳</button>
+          <button id="markAllBtn" class="btn ghost" type="button" title="Segna tutti i file come visti">
+            ✓ tutto
+          </button>
+          <button id="folderBtn" class="btn primary" type="button">Cambia cartella</button>
+        </div>
+      </header>
+
+      <div id="banner" class="banner hidden"></div>
+
+      <main class="layout">
+        <section class="panel projects" aria-label="Progetti">
+          <div class="panel-head">
+            <h2>Progetti <span id="projectCount" class="count">0</span></h2>
+            <input
+              id="search"
+              class="search"
+              type="search"
+              placeholder="Filtra progetti e file…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <ul id="projectList" class="list"></ul>
+          <p id="projectsEmpty" class="list-empty hidden">Nessun progetto trovato</p>
+        </section>
+
+        <section class="panel files" aria-label="File del progetto">
+          <div class="panel-head">
+            <h2 id="filesTitle">File</h2>
+            <select id="sortSelect" class="sort" title="Ordinamento">
+              <option value="mtime">Recenti</option>
+              <option value="name">Nome</option>
+              <option value="status">Stato</option>
+            </select>
+          </div>
+          <ul id="fileList" class="list"></ul>
+          <p id="filesEmpty" class="list-empty hidden">Nessun file markdown</p>
+        </section>
+
+        <section class="panel viewer" aria-label="Documento">
+          <div class="viewer-head">
+            <div class="viewer-title">
+              <h2 id="docTitle">Nessun documento</h2>
+              <p id="docMeta" class="meta"></p>
+            </div>
+            <div class="viewer-actions">
+              <div class="segmented" id="modeToggle" role="group" aria-label="Modalità di visualizzazione">
+                <button type="button" data-mode="rendered" class="active">Resa</button>
+                <button type="button" data-mode="source">Sorgente</button>
+              </div>
+              <button id="outlineBtn" class="btn icon" type="button" title="Indice del documento">☰</button>
+              <button id="revealBtn" class="btn icon" type="button" title="Mostra nel file manager">🗂</button>
+              <button id="openBtn" class="btn icon" type="button" title="Apri nell'editor di sistema">↗</button>
+            </div>
+          </div>
+          <div class="viewer-body">
+            <article id="docContent" class="markdown" tabindex="0"></article>
+            <aside id="outline" class="outline hidden" aria-label="Indice"></aside>
+          </div>
+        </section>
+      </main>
+
+      <footer class="statusbar">
+        <span id="statusLeft">Pronto</span>
+        <span class="hints">
+          <kbd>Ctrl</kbd>+<kbd>R</kbd> ricarica · <kbd>/</kbd> cerca · <kbd>F12</kbd> devtools
+        </span>
+      </footer>
+
+      <div id="empty" class="empty hidden">
+        <div class="empty-card">
+          <span class="empty-mark">▤</span>
+          <h2>Comincia scegliendo una cartella</h2>
+          <p>
+            Ogni <strong>sottocartella</strong> diventa un progetto, ogni file <code>.md</code> un documento da
+            leggere. La cartella viene letta solo su tua scelta esplicita.
+          </p>
+          <button id="emptyPickBtn" class="btn primary large" type="button">Scegli cartella…</button>
+          <button id="retryBtn" class="btn large hidden" type="button">Riprova</button>
+          <p class="empty-hint">La scelta viene ricordata per i prossimi avvii.</p>
+        </div>
+      </div>
+
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+    <script src="vendor/marked.umd.js"></script>
+    <script src="vendor/purify.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
